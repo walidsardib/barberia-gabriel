@@ -1,0 +1,86 @@
+---
+const reviews = [
+  {
+    name: "Adrián",
+    text: "Quiero destacar la excelente atención que recibí. Se tomó el tiempo de entender exactamente lo que quería y el resultado fue perfecto.",
+    barber: "Alan",
+    service: "Corte + Barba"
+  },
+  {
+    name: "Pablo",
+    text: "Muy buena atención, llevo varios meses viniendo aquí, me atiende Esteban y la verdad que muy contento con los resultados.",
+    barber: "Esteban",
+    service: "Corte Caballero"
+  },
+  {
+    name: "Francisco",
+    text: "Un trato exquisito. Gran profesional Esteban y muy buen ambiente.",
+    barber: "Esteban",
+    service: "Corte + Barba"
+  },
+  {
+    name: "Rafa",
+    text: "Espectacular Alan y todos como siempre, trato excelente.",
+    barber: "Alan",
+    service: "Corte + Cejas + Barba"
+  },
+  {
+    name: "Rommel",
+    text: "Gran profesional y local super acogedor! Repetiré.",
+    barber: "Esteban",
+    service: "Corte Caballero"
+  },
+  {
+    name: "Oscar",
+    text: "Buen ambiente, cortes de lujo.",
+    barber: "Alan",
+    service: "Corte + Cejas + Barba"
+  },
+  {
+    name: "Miguel",
+    text: "Luis hace muy bien su trabajo.",
+    barber: "Luis",
+    service: "Corte + Cejas"
+  },
+  {
+    name: "Nielsin",
+    text: "Muy buena atención y un buen trabajo.",
+    barber: "Luis",
+    service: "Corte + Cejas"
+  }
+];
+---
+
+<section id="resenas" class="py-24 bg-dark-light relative overflow-hidden grain">
+  <div class="absolute top-0 left-0 w-[500px] h-[500px] bg-neon/5 rounded-full blur-[120px] -translate-x-1/2 -translate-y-1/2"></div>
+  <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-neon-orange/5 rounded-full blur-[100px] translate-x-1/2 translate-y-1/2"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <div class="flex justify-center mb-6"><div class="accent-line"></div></div>
+      <p class="text-neon tracking-[0.4em] uppercase text-xs mb-4 font-bold" style="text-shadow: 0 0 10px rgba(255,45,45,0.4);">Opiniones</p>
+      <h2 class="section-title">Nuestros <span class="neon-text">Clientes</span></h2>
+      <div class="flex items-center justify-center gap-3 mt-4">
+        <div class="flex text-neon text-xl" style="text-shadow: 0 0 10px rgba(255,45,45,0.4);">
+          {Array(5).fill(0).map(() => <span>★</span>)}
+        </div>
+        <span class="text-cream/50 text-sm">5.0 — 72 reseñas</span>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+      {reviews.map(review => (
+        <div class="card-urban p-6">
+          <div class="flex text-neon text-sm mb-3" style="text-shadow: 0 0 8px rgba(255,45,45,0.3);">
+            {Array(5).fill(0).map(() => <span>★</span>)}
+          </div>
+          <p class="text-cream/60 text-sm leading-relaxed mb-4 italic">"{review.text}"</p>
+          <div class="border-t border-white/5 pt-4">
+            <p class="text-cream font-heading text-lg uppercase tracking-wide">{review.name}</p>
+            <p class="text-cream/30 text-xs">{review.service} — con {review.barber}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+---
+---
+
+<section id="inicio" class="relative min-h-screen flex items-center justify-center overflow-hidden grain">
+  <div class="absolute inset-0">
+    <!-- Desktop: imagen del interior con techo hexagonal -->
+    <img
+      src="/images/galeria/interior-trabajando.jpeg"
+      alt="Gabriel's Barbería — interior con barberos trabajando"
+      class="hidden md:block w-full h-full object-cover"
+    />
+    <!-- Móvil: video autoplay -->
+    <video
+      class="md:hidden w-full h-full object-cover"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      poster="/images/barberia/portada.jpeg"
+    >
+      <source src="/videos/hero.mp4" type="video/mp4" />
+    </video>
+    <div class="absolute inset-0 bg-gradient-to-b from-dark/60 via-dark/40 to-dark"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-neon/10 via-transparent to-neon-orange/5"></div>
+  </div>
+
+  <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+    <p class="text-neon tracking-[0.5em] uppercase text-xs sm:text-sm mb-8 font-bold" style="text-shadow: 0 0 15px rgba(255,45,45,0.5);">
+      Barbería & Galería en Zaragoza
+    </p>
+    <h1 class="font-heading text-6xl sm:text-7xl md:text-8xl lg:text-9xl text-cream mb-2 leading-none uppercase tracking-wider">
+      Gabriel's
+    </h1>
+    <h2 class="font-accent text-3xl sm:text-4xl md:text-5xl neon-text mb-8 -rotate-2">
+      Barber & Gallery
+    </h2>
+    <p class="text-cream/60 text-lg md:text-xl max-w-2xl mx-auto mb-12 leading-relaxed">
+      Somos más que una barbería. Donde el estilo no es una opción, es una prioridad.
+    </p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="#reservas" class="btn-neon">Reservar Cita</a>
+      <a href="#servicios" class="btn-outline">Ver Servicios</a>
+    </div>
+  </div>
+
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+    <svg class="w-6 h-6 text-neon/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+    </svg>
+  </div>
+</section>

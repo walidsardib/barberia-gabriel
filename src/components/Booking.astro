@@ -1,0 +1,299 @@
+---
+const services = [
+  { id: "corte", name: "Corte Caballero + Bebida", price: 14, duration: 35 },
+  { id: "corte-cejas", name: "Corte + Cejas + Bebida", price: 16, duration: 40 },
+  { id: "corte-barba", name: "Corte + Barba + Bebida", price: 18, duration: 45 },
+  { id: "corte-cejas-barba", name: "Corte + Cejas + Barba + Bebida", price: 20, duration: 40 },
+  { id: "completo", name: "Corte + Barba + Vapor + Masaje + Bebida", price: 22, duration: 55 },
+  { id: "canas-corte", name: "Corrector de Canas + Corte + Bebida", price: 20, duration: 60 },
+  { id: "barba", name: "Corte de Barba + Bebida", price: 10, duration: 15 },
+  { id: "barba-canas", name: "Barba + Corrector de Canas + Bebida", price: 15, duration: 25 },
+  { id: "barba-vapor", name: "Barba + Vapor Ozono + Bebida", price: 15, duration: 25 },
+  { id: "cejas", name: "Corte de Cejas + Bebida", price: 4, duration: 15 },
+  { id: "ninos-mayor", name: "Corte Niños (11-14 años) + Bebida", price: 12, duration: 35 },
+  { id: "ninos-menor", name: "Corte Niños (hasta 10 años) + Bebida", price: 10, duration: 30 },
+  { id: "decoloracion", name: "Decoloración + Corte + Bebida", price: 60, duration: 210 },
+  { id: "mechas", name: "Mechas Hombre + Corte + Bebida", price: 60, duration: 210 },
+  { id: "facial", name: "Exfoliación + Extracción Facial + Bebida", price: 25, duration: 30 },
+  { id: "diagnostico", name: "Diagnóstico Capilar + Bebida", price: 5, duration: 10 },
+];
+
+const barbers = [
+  { id: "esteban", name: "Esteban" },
+  { id: "alan", name: "Alan" },
+  { id: "luis", name: "Luis" },
+  { id: "any", name: "Sin preferencia" },
+];
+
+const timeSlotsMorning = ["10:30", "11:00", "11:30", "12:00", "12:30", "13:00"];
+const timeSlotsAfternoon = ["17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00"];
+---
+
+<section id="reservas" class="py-24 bg-dark relative overflow-hidden grain">
+  <div class="absolute inset-0 bg-gradient-to-br from-neon/5 via-transparent to-neon-orange/3"></div>
+
+  <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <div class="flex justify-center mb-6"><div class="accent-line"></div></div>
+      <p class="text-neon tracking-[0.4em] uppercase text-xs mb-4 font-bold" style="text-shadow: 0 0 10px rgba(255,45,45,0.4);">Citas Online</p>
+      <h2 class="section-title">Reserva tu <span class="neon-text">Cita</span></h2>
+      <p class="text-cream/50 max-w-xl mx-auto">Selecciona servicio, barbero, fecha y hora. Te confirmaremos por WhatsApp.</p>
+    </div>
+
+    <form id="booking-form" class="card-urban p-8 md:p-12 neon-glow">
+      <!-- Step indicators -->
+      <div class="flex items-center justify-center gap-2 mb-10">
+        {[1,2,3,4].map(step => (
+          <div class="flex items-center">
+            <div class={`step-indicator w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold border-2 transition-all duration-300 font-heading text-lg ${step === 1 ? 'bg-neon border-neon text-white' : 'border-white/10 text-white/20'}`} data-step={step}>
+              {step}
+            </div>
+            {step < 4 && <div class="w-12 h-0.5 bg-white/5 mx-1"></div>}
+          </div>
+        ))}
+      </div>
+
+      <!-- Step 1: Service -->
+      <div id="step-1" class="booking-step">
+        <h3 class="font-heading text-3xl text-cream mb-6 text-center uppercase tracking-wide">Elige tu servicio</h3>
+        <div class="grid sm:grid-cols-2 gap-3 max-h-[400px] overflow-y-auto pr-2">
+          {services.map(s => (
+            <label class="service-option cursor-pointer block bg-dark/60 border border-white/5 p-4 rounded-lg hover:border-neon/30 transition-all duration-200 has-[:checked]:border-neon has-[:checked]:bg-neon/5">
+              <input type="radio" name="service" value={s.id} data-name={s.name} data-price={s.price} data-duration={s.duration} class="sr-only" required />
+              <div class="flex justify-between items-start">
+                <div>
+                  <span class="text-cream/80 text-sm font-medium block">{s.name}</span>
+                  <span class="text-cream/30 text-xs">{s.duration} min</span>
+                </div>
+                <span class="text-neon font-heading text-2xl">{s.price}€</span>
+              </div>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <!-- Step 2: Barber -->
+      <div id="step-2" class="booking-step hidden">
+        <h3 class="font-heading text-3xl text-cream mb-6 text-center uppercase tracking-wide">Elige tu barbero</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {barbers.map(b => (
+            <label class="cursor-pointer block text-center bg-dark/60 border border-white/5 p-6 rounded-lg hover:border-neon/30 transition-all duration-200 has-[:checked]:border-neon has-[:checked]:bg-neon/5">
+              <input type="radio" name="barber" value={b.id} data-name={b.name} class="sr-only" required />
+              {b.id !== 'any' ? (
+                <img src={`/images/equipo/${b.id}.jpeg`} alt={b.name} class="w-20 h-20 rounded-full mx-auto mb-3 object-cover ring-2 ring-white/10" />
+              ) : (
+                <div class="w-20 h-20 rounded-full mx-auto mb-3 bg-dark-lighter border border-white/10 flex items-center justify-center">
+                  <svg class="w-8 h-8 text-white/20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </div>
+              )}
+              <span class="text-cream font-heading text-xl uppercase">{b.name}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <!-- Step 3: Date & Time -->
+      <div id="step-3" class="booking-step hidden">
+        <h3 class="font-heading text-3xl text-cream mb-6 text-center uppercase tracking-wide">Fecha y hora</h3>
+        <div class="grid md:grid-cols-2 gap-8">
+          <div>
+            <label class="text-cream/50 text-sm mb-2 block uppercase tracking-wider text-xs font-bold">Fecha</label>
+            <input type="date" name="date" id="booking-date" required
+              class="w-full bg-dark/60 border border-white/10 text-cream px-4 py-3 rounded-lg focus:border-neon focus:outline-none transition-colors" />
+          </div>
+          <div>
+            <label class="text-cream/50 text-sm mb-3 block uppercase tracking-wider text-xs font-bold">Hora</label>
+            <div class="space-y-3">
+              <p class="text-neon/60 text-xs uppercase tracking-wider font-bold">Mañana</p>
+              <div class="grid grid-cols-3 gap-2">
+                {timeSlotsMorning.map(t => (
+                  <label class="cursor-pointer block text-center bg-dark/60 border border-white/5 py-2 rounded-lg hover:border-neon/30 transition-all has-[:checked]:border-neon has-[:checked]:bg-neon/10">
+                    <input type="radio" name="time" value={t} class="sr-only" required />
+                    <span class="text-cream/60 text-sm">{t}</span>
+                  </label>
+                ))}
+              </div>
+              <p class="text-neon/60 text-xs uppercase tracking-wider font-bold pt-2">Tarde</p>
+              <div class="grid grid-cols-3 gap-2">
+                {timeSlotsAfternoon.map(t => (
+                  <label class="cursor-pointer block text-center bg-dark/60 border border-white/5 py-2 rounded-lg hover:border-neon/30 transition-all has-[:checked]:border-neon has-[:checked]:bg-neon/10">
+                    <input type="radio" name="time" value={t} class="sr-only" required />
+                    <span class="text-cream/60 text-sm">{t}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: Contact -->
+      <div id="step-4" class="booking-step hidden">
+        <h3 class="font-heading text-3xl text-cream mb-6 text-center uppercase tracking-wide">Tus datos</h3>
+        <div class="space-y-4 max-w-md mx-auto">
+          <div>
+            <label class="text-cream/50 text-xs mb-1 block uppercase tracking-wider font-bold">Nombre completo</label>
+            <input type="text" name="name" required placeholder="Tu nombre"
+              class="w-full bg-dark/60 border border-white/10 text-cream px-4 py-3 rounded-lg focus:border-neon focus:outline-none placeholder:text-cream/15" />
+          </div>
+          <div>
+            <label class="text-cream/50 text-xs mb-1 block uppercase tracking-wider font-bold">Teléfono (WhatsApp)</label>
+            <input type="tel" name="phone" required placeholder="612 345 678"
+              class="w-full bg-dark/60 border border-white/10 text-cream px-4 py-3 rounded-lg focus:border-neon focus:outline-none placeholder:text-cream/15" />
+          </div>
+          <div>
+            <label class="text-cream/50 text-xs mb-1 block uppercase tracking-wider font-bold">Notas (opcional)</label>
+            <textarea name="notes" rows="3" placeholder="Algún detalle que quieras mencionar..."
+              class="w-full bg-dark/60 border border-white/10 text-cream px-4 py-3 rounded-lg focus:border-neon focus:outline-none placeholder:text-cream/15 resize-none"></textarea>
+          </div>
+
+          <div id="booking-summary" class="bg-dark/80 border border-neon/20 p-5 rounded-lg mt-6 neon-glow">
+            <h4 class="text-neon font-heading text-xl mb-3 uppercase tracking-wider">Resumen</h4>
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between"><span class="text-cream/40">Servicio:</span><span id="summary-service" class="text-cream"></span></div>
+              <div class="flex justify-between"><span class="text-cream/40">Barbero:</span><span id="summary-barber" class="text-cream"></span></div>
+              <div class="flex justify-between"><span class="text-cream/40">Fecha:</span><span id="summary-date" class="text-cream"></span></div>
+              <div class="flex justify-between"><span class="text-cream/40">Hora:</span><span id="summary-time" class="text-cream"></span></div>
+              <div class="flex justify-between border-t border-neon/10 pt-2 mt-2"><span class="text-cream/40">Precio:</span><span id="summary-price" class="text-neon font-heading text-2xl"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="flex justify-between items-center mt-10 pt-6 border-t border-white/5">
+        <button type="button" id="btn-prev" class="btn-outline text-xs px-6 py-2 hidden">Anterior</button>
+        <div class="flex-1"></div>
+        <button type="button" id="btn-next" class="btn-neon text-xs px-8 py-2.5">Siguiente</button>
+        <button type="submit" id="btn-submit" class="btn-neon text-xs px-8 py-2.5 hidden">Confirmar por WhatsApp</button>
+      </div>
+    </form>
+
+    <!-- Success message -->
+    <div id="booking-success" class="hidden text-center py-16">
+      <div class="w-20 h-20 rounded-full bg-green-500/10 border-2 border-green-500 flex items-center justify-center mx-auto mb-6">
+        <svg class="w-10 h-10 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <h3 class="font-heading text-4xl text-cream mb-4 uppercase">Reserva Enviada</h3>
+      <p class="text-cream/50">Te hemos redirigido a WhatsApp para confirmar tu cita.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  let currentStep = 1;
+  const totalSteps = 4;
+
+  const form = document.getElementById('booking-form') as HTMLFormElement;
+  const btnNext = document.getElementById('btn-next');
+  const btnPrev = document.getElementById('btn-prev');
+  const btnSubmit = document.getElementById('btn-submit');
+  const successDiv = document.getElementById('booking-success');
+
+  const dateInput = document.getElementById('booking-date') as HTMLInputElement;
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+    dateInput.value = today;
+  }
+
+  function showStep(step: number) {
+    document.querySelectorAll('.booking-step').forEach(el => el.classList.add('hidden'));
+    document.getElementById(`step-${step}`)?.classList.remove('hidden');
+
+    document.querySelectorAll('.step-indicator').forEach(el => {
+      const s = parseInt(el.getAttribute('data-step') || '0');
+      if (s <= step) {
+        el.classList.add('bg-neon', 'border-neon', 'text-white');
+        el.classList.remove('border-white/10', 'text-white/20');
+      } else {
+        el.classList.remove('bg-neon', 'border-neon', 'text-white');
+        el.classList.add('border-white/10', 'text-white/20');
+      }
+    });
+
+    btnPrev?.classList.toggle('hidden', step === 1);
+    btnNext?.classList.toggle('hidden', step === totalSteps);
+    btnSubmit?.classList.toggle('hidden', step !== totalSteps);
+
+    if (step === totalSteps) updateSummary();
+  }
+
+  function validateStep(step: number): boolean {
+    if (step === 1) return !!form.querySelector('input[name="service"]:checked');
+    if (step === 2) return !!form.querySelector('input[name="barber"]:checked');
+    if (step === 3) {
+      const date = (form.querySelector('input[name="date"]') as HTMLInputElement)?.value;
+      const time = !!form.querySelector('input[name="time"]:checked');
+      return !!date && time;
+    }
+    return true;
+  }
+
+  function updateSummary() {
+    const service = form.querySelector('input[name="service"]:checked') as HTMLInputElement;
+    const barber = form.querySelector('input[name="barber"]:checked') as HTMLInputElement;
+    const date = (form.querySelector('input[name="date"]') as HTMLInputElement)?.value;
+    const time = (form.querySelector('input[name="time"]:checked') as HTMLInputElement)?.value;
+
+    const el = (id: string) => document.getElementById(id);
+    if (service) el('summary-service')!.textContent = service.dataset.name || '';
+    if (barber) el('summary-barber')!.textContent = barber.dataset.name || '';
+    if (date) {
+      const d = new Date(date + 'T00:00:00');
+      el('summary-date')!.textContent = d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+    }
+    if (time) el('summary-time')!.textContent = time;
+    if (service) el('summary-price')!.textContent = service.dataset.price + '€';
+  }
+
+  btnNext?.addEventListener('click', () => {
+    if (!validateStep(currentStep)) return;
+    if (currentStep < totalSteps) {
+      currentStep++;
+      showStep(currentStep);
+    }
+  });
+
+  btnPrev?.addEventListener('click', () => {
+    if (currentStep > 1) {
+      currentStep--;
+      showStep(currentStep);
+    }
+  });
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const service = (form.querySelector('input[name="service"]:checked') as HTMLInputElement)?.dataset.name;
+    const barber = (form.querySelector('input[name="barber"]:checked') as HTMLInputElement)?.dataset.name;
+    const date = (form.querySelector('input[name="date"]') as HTMLInputElement)?.value;
+    const time = (form.querySelector('input[name="time"]:checked') as HTMLInputElement)?.value;
+    const name = (form.querySelector('input[name="name"]') as HTMLInputElement)?.value;
+    const phone = (form.querySelector('input[name="phone"]') as HTMLInputElement)?.value;
+    const notes = (form.querySelector('textarea[name="notes"]') as HTMLTextAreaElement)?.value;
+
+    const d = new Date(date + 'T00:00:00');
+    const dateStr = d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+
+    let message = `Hola! Quiero reservar una cita:\n\n`;
+    message += `*Servicio:* ${service}\n`;
+    message += `*Barbero:* ${barber}\n`;
+    message += `*Fecha:* ${dateStr}\n`;
+    message += `*Hora:* ${time}\n`;
+    message += `*Nombre:* ${name}\n`;
+    message += `*Teléfono:* ${phone}\n`;
+    if (notes) message += `*Notas:* ${notes}\n`;
+    message += `\nGracias!`;
+
+    const waNumber = '34624575975';
+    const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+
+    window.open(waUrl, '_blank');
+
+    form.classList.add('hidden');
+    successDiv?.classList.remove('hidden');
+  });
+</script>

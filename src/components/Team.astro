@@ -1,0 +1,54 @@
+---
+const team = [
+  {
+    name: "Esteban",
+    role: "Barbero",
+    image: "/images/equipo/esteban.jpeg",
+    description: "Reconocido por su trato exquisito y perfeccionismo. Atención al detalle en cada corte."
+  },
+  {
+    name: "Alan",
+    role: "Barbero",
+    image: "/images/equipo/alan.jpeg",
+    description: "Excelente barbero con un estilo impecable. Especialista en cortes modernos."
+  },
+  {
+    name: "Luis",
+    role: "Barbero",
+    image: "/images/equipo/luis.jpeg",
+    description: "Profesional dedicado con resultados que hablan por sí solos."
+  }
+];
+---
+
+<section id="equipo" class="py-24 bg-dark-light relative grain">
+  <div class="absolute top-0 right-0 w-[400px] h-[400px] bg-neon/5 rounded-full blur-[100px] translate-x-1/2 -translate-y-1/2"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <div class="flex justify-center mb-6"><div class="accent-line"></div></div>
+      <p class="text-neon tracking-[0.4em] uppercase text-xs mb-4 font-bold" style="text-shadow: 0 0 10px rgba(255,45,45,0.4);">Profesionales</p>
+      <h2 class="section-title">Nuestro <span class="neon-text">Equipo</span></h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+      {team.map(member => (
+        <div class="group text-center">
+          <div class="relative mb-6 overflow-hidden rounded-lg neon-glow">
+            <img
+              src={member.image}
+              alt={member.name}
+              class="w-full h-96 object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/20 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6">
+              <h3 class="font-heading text-4xl text-cream uppercase tracking-wide">{member.name}</h3>
+              <p class="text-neon text-xs tracking-[0.3em] uppercase font-bold">{member.role}</p>
+            </div>
+          </div>
+          <p class="text-cream/40 text-sm leading-relaxed px-4">{member.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

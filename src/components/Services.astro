@@ -1,0 +1,84 @@
+---
+const services = [
+  {
+    category: "Cortes Caballero",
+    icon: "✂️",
+    items: [
+      { name: "Corte Caballero + Bebida", price: "14€", duration: "35 min" },
+      { name: "Corte + Cejas + Bebida", price: "16€", duration: "40 min" },
+      { name: "Corte + Cejas + Barba + Bebida", price: "20€", duration: "40 min" },
+      { name: "Corte + Barba + Bebida", price: "18€", duration: "45 min" },
+      { name: "Corte + Barba + Vapor + Masaje + Bebida", price: "22€", duration: "55 min" },
+      { name: "Corrector de Canas + Corte + Bebida", price: "20€", duration: "60 min" },
+    ]
+  },
+  {
+    category: "Barbas",
+    icon: "🪒",
+    items: [
+      { name: "Corte de Barba + Bebida", price: "10€", duration: "15 min" },
+      { name: "Barba + Corrector de Canas + Bebida", price: "15€", duration: "25 min" },
+      { name: "Barba + Vapor Ozono + Bebida", price: "15€", duration: "25 min" },
+    ]
+  },
+  {
+    category: "Tratamientos",
+    icon: "💈",
+    items: [
+      { name: "Decoloración + Corte + Bebida", price: "60€+", duration: "3h 30min" },
+      { name: "Mechas Hombre + Corte + Bebida", price: "60€", duration: "3h 30min" },
+      { name: "Exfoliación + Extracción Facial + Bebida", price: "25€+", duration: "30 min" },
+    ]
+  },
+  {
+    category: "Más Servicios",
+    icon: "💇",
+    items: [
+      { name: "Corte Cejas + Bebida", price: "4€", duration: "15 min" },
+      { name: "Diagnóstico Capilar con Dermatoscopio + Bebida", price: "5€", duration: "10 min" },
+      { name: "Diagnóstico + Lavado y Exfoliación + Bebida", price: "15€", duration: "20 min" },
+      { name: "Corte Niños (11-14 años) + Bebida", price: "12€", duration: "35 min" },
+      { name: "Corte Niños (hasta 10 años) + Bebida", price: "10€", duration: "30 min" },
+    ]
+  }
+];
+---
+
+<section id="servicios" class="py-24 bg-dark relative grain">
+  <div class="absolute inset-0 bg-gradient-to-b from-neon/3 via-transparent to-neon/3"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <div class="flex justify-center mb-6"><div class="accent-line"></div></div>
+      <p class="text-neon tracking-[0.4em] uppercase text-xs mb-4 font-bold" style="text-shadow: 0 0 10px rgba(255,45,45,0.4);">Lo que ofrecemos</p>
+      <h2 class="section-title">Nuestros <span class="neon-text">Servicios</span></h2>
+      <p class="text-cream/50 max-w-xl mx-auto">Todos nuestros servicios incluyen una bebida de cortesía</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5">
+      {services.map(category => (
+        <div class="card-urban p-8">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="text-2xl">{category.icon}</span>
+            <h3 class="font-heading text-3xl text-cream uppercase tracking-wide">{category.category}</h3>
+          </div>
+          <div class="space-y-3">
+            {category.items.map(item => (
+              <div class="flex items-center justify-between group py-1 border-b border-white/5 last:border-0">
+                <div class="flex-1">
+                  <span class="text-cream/70 group-hover:text-cream transition-colors text-sm">{item.name}</span>
+                  <span class="text-cream/30 text-xs ml-2">({item.duration})</span>
+                </div>
+                <span class="text-neon font-heading text-2xl ml-4">{item.price}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="text-center mt-12">
+      <a href="#reservas" class="btn-neon">Reservar Ahora</a>
+    </div>
+  </div>
+</section>
