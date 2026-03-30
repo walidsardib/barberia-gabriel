@@ -1,32 +1,32 @@
 ---
 const features = [
   {
-    icon: "🎮",
+    icon: "sports_esports",
     title: "Zona Gaming",
     description: "Futbolín y máquinas arcade retro para que disfrutes mientras esperas o después de tu corte."
   },
   {
-    icon: "🎨",
+    icon: "palette",
     title: "Galería de Arte Urbano",
     description: "Murales de graffiti y arte pop cubren nuestras paredes. Cada rincón es una obra de arte."
   },
   {
-    icon: "💡",
+    icon: "lightbulb",
     title: "Ambiente Neón",
     description: "Iluminación de neón en tonos rojos, azules y naranjas que crea una atmósfera única."
   },
   {
-    icon: "👑",
+    icon: "workspace_premium",
     title: "Detalles Premium",
     description: "Sillones dorados, capas estilo Versace y un toque de lujo en cada detalle."
   },
   {
-    icon: "🥤",
+    icon: "local_cafe",
     title: "Bebida Incluida",
     description: "Cada servicio viene con una bebida de cortesía. Relájate mientras te atendemos."
   },
   {
-    icon: "💨",
+    icon: "air",
     title: "Vapor Ozono",
     description: "Tratamientos faciales con vapor de ozono para una experiencia spa completa."
   },
@@ -87,7 +87,7 @@ const features = [
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
       {features.map(f => (
         <div class="card-urban p-6 group">
-          <span class="text-3xl block mb-4 transition-transform duration-300 group-hover:scale-110">{f.icon}</span>
+          <span class="material-symbols-outlined text-neon text-3xl block mb-4 transition-transform duration-300 group-hover:scale-110">{f.icon}</span>
           <h4 class="font-heading text-2xl text-cream uppercase tracking-wide mb-2">{f.title}</h4>
           <p class="text-cream/40 text-sm leading-relaxed">{f.description}</p>
         </div>

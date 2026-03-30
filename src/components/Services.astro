@@ -2,7 +2,7 @@
 const services = [
   {
     category: "Cortes Caballero",
-    icon: "✂️",
+    icon: "content_cut",
     items: [
       { name: "Corte Caballero + Bebida", price: "14€", duration: "35 min" },
       { name: "Corte + Cejas + Bebida", price: "16€", duration: "40 min" },
@@ -14,7 +14,7 @@ const services = [
   },
   {
     category: "Barbas",
-    icon: "🪒",
+    icon: "face_retouching_natural",
     items: [
       { name: "Corte de Barba + Bebida", price: "10€", duration: "15 min" },
       { name: "Barba + Corrector de Canas + Bebida", price: "15€", duration: "25 min" },
@@ -23,7 +23,7 @@ const services = [
   },
   {
     category: "Tratamientos",
-    icon: "💈",
+    icon: "spa",
     items: [
       { name: "Decoloración + Corte + Bebida", price: "60€+", duration: "3h 30min" },
       { name: "Mechas Hombre + Corte + Bebida", price: "60€", duration: "3h 30min" },
@@ -32,7 +32,7 @@ const services = [
   },
   {
     category: "Más Servicios",
-    icon: "💇",
+    icon: "auto_awesome",
     items: [
       { name: "Corte Cejas + Bebida", price: "4€", duration: "15 min" },
       { name: "Diagnóstico Capilar con Dermatoscopio + Bebida", price: "5€", duration: "10 min" },
@@ -59,7 +59,7 @@ const services = [
       {services.map(category => (
         <div class="card-urban p-8">
           <div class="flex items-center gap-3 mb-6">
-            <span class="text-2xl">{category.icon}</span>
+            <span class="material-symbols-outlined text-neon text-2xl">{category.icon}</span>
             <h3 class="font-heading text-3xl text-cream uppercase tracking-wide">{category.category}</h3>
           </div>
           <div class="space-y-3">
