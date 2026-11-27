@@ -1,43 +1,41 @@
-# Astro Starter Kit: Minimal
+# Gabriel's Barber & Gallery
 
-```sh
-npm create astro@latest -- --template minimal
+Web para una barbería y galería de arte urbano en Zaragoza: servicios con precios, equipo, galería de trabajos, reseñas y reserva de cita por WhatsApp.
+
+**[Ver la web](https://barberiagabriel.walidsardib.es)**
+
+![Web de Gabriel's Barber & Gallery](https://walidsardib.es/assets/work/barberia-hero.webp)
+
+## Funcionalidades
+
+- **Reserva de cita guiada**: el cliente elige servicio, barbero, fecha y hora, y la solicitud se envía por WhatsApp ya redactada, sin necesidad de backend.
+- **Catálogo de servicios** con precios y duración, agrupados por categoría.
+- **Presentación del local y del equipo**.
+- **Galería** de cortes y del espacio, con vídeo.
+- **Reseñas** de clientes y enlaces a redes sociales.
+- **Contacto**: WhatsApp, teléfono y mapa de Google Maps.
+- Diseño adaptado a móvil.
+
+## Tecnologías
+
+- [Astro](https://astro.build)
+- Tailwind CSS
+- JavaScript
+
+## Desarrollo
+
+```bash
+npm install
+npm run dev        # http://localhost:4321
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+| Comando | Qué hace |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo |
+| `npm run build` | Genera el sitio en `dist/` |
+| `npm run preview` | Sirve en local la versión generada |
 
-## 🚀 Project Structure
+## Autor
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Diseño y desarrollo: **Walid Sardi Boukhari**
+[walidsardib.es](https://walidsardib.es) · [GitHub](https://github.com/walidsardib)
